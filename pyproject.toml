@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "featureflag-lint"
+version = "0.1.0"
+description = "Audit feature flag configs for stale flags, missing rollback strategies, permission control gaps and flag explosion."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "xuange-hu", email = "2149394574@qq.com" }]
+keywords = ["feature-flag", "flags", "audit", "rollout", "rollback", "config"]
+
+[project.scripts]
+featureflag-lint = "featureflag_lint.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
